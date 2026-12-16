@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MLV — Shali Day" />
+  <link rel="apple-touch-icon" href="IMG_8768.png" />
+  <link rel="icon" type="image/png" href="IMG_8768.png" />
+  <title>MLV — Shali Day</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1115;
+      color: #f5f7fa;
+      padding: 20px 16px 64px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid #2e394d;
+      background: #1d222b;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #9aa3b2;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #1d2432;
+      border: 1px solid #2e394d;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: #171b22;
+      border: 1px solid #262d3a;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #2d3646;
+      background: #0f1319;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .task-input:focus {
+      border-color: #3b82f6;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: #2563eb;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #28303f;
+    }
+
+    .btn-secondary:hover {
+      background: #343e52;
+    }
+
+    .btn-active {
+      background: #16a34a;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #10141b;
+      border: 1px solid #232a37;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-text {
+      word-break: break-word;
+      font-size: 14px;
+    }
+
+    .task-done {
+      text-decoration: line-through;
+      color: #7c8698;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid #353e50;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .del-btn:hover {
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-box {
+      background: #10141b;
+      border: 1px solid #252d3c;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-box.current {
+      border-color: #22c55e;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .plan-limit {
+      font-size: 13px;
+      color: #a5b0c2;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .notice {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #9aa3b2;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #181d26;
+      border: 1px solid #2b3445;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #b2bccb;
+      line-height: 1.45;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #323c4f;
+      background: #0f1319;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .modal-status {
+      min-height: 20px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img
+          id="brand-logo"
+          class="brand-logo"
+          src="IMG_8768.png"
+          alt="MLV — Shali Day"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1 class="brand-title">MLV — Shali Day</h1>
+          <p class="brand-sub">Планировщик дня и задач</p>
+        </div>
+      </div>
+      <div id="limit-badge" class="badge">0 / 15 · FREE</div>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">Задачи на день</h2>
+      <form id="task-form" class="task-form">
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          placeholder="Новая задача..."
+          maxlength="200"
+          required
+        />
+        <button type="submit" class="btn">Добавить</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Тарифы и лимиты</h2>
+      <div class="plans-grid">
+        <div id="plan-card-free" class="plan-box">
+          <div>
+            <div class="plan-name">Free</div>
+            <div class="plan-limit">Базовый лимит: <strong>15 задач</strong></div>
+          </div>
+          <button id="btn-free" type="button" class="btn btn-secondary" onclick="selectPlan('free')">
+            Выбрать
+          </button>
+        </div>
+
+        <div id="plan-card-plus" class="plan-box">
+          <div>
+            <div class="plan-name">Plus</div>
+            <div class="plan-limit">+15 задач к Free<br /><strong>Всего: 30 задач</strong></div>
+          </div>
+          <button id="btn-plus" type="button" class="btn" onclick="selectPlan('plus')">
+            Активировать
+          </button>
+        </div>
+
+        <div id="plan-card-pro" class="plan-box">
+          <div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-limit">+70 задач сверх Plus<br /><strong>Всего: 100 задач</strong></div>
+          </div>
+          <button id="btn-pro" type="button" class="btn" onclick="selectPlan('pro')">
+            Активировать
+          </button>
+        </div>
+      </div>
+      <p class="notice">
+        Для подключения Plus или Pro переведи оплату по СБП, получи код активации и введи его в окне тарифа.
+      </p>
+    </section>
+  </div>
+
+  <div id="code-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Активация тарифа</h3>
+      <p id="modal-desc">
+        Переведи оплату по СБП и введи код активации, который я тебе отправлю.
+      </p>
+      <input
+        id="code-input"
+        type="text"
+        placeholder="Введи код активации"
+        autocomplete="off"
+      />
+      <div id="modal-status" class="modal-status"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" style="flex:1" onclick="activateByCode()">
+          Подтвердить код
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Лимиты: Free = 15, Plus = +15 (итого 30), Pro = +70 (итого 100)
+    const PLAN_LIMITS = {
+      free: 15,
+      plus: 30,
+      pro: 100
+    };
+
+    // Замени на свои коды перед загрузкой на GitHub
+    const ACTIVATION_CODES = {
+      plus: ['PLUS-MLV-30', 'SHALI-PLUS-CODE'],
+      pro: ['PRO-MLV-100', 'SHALI-PRO-CODE']
+    };
+
+    const KEYS = {
+      plan: 'mlv_shali_day_plan',
+      tasks: 'mlv_shali_day_tasks'
+    };
+
+    let targetPlanForModal = 'plus';
+
+    function loadPlan() {
+      const saved = localStorage.getItem(KEYS.plan);
+      return PLAN_LIMITS[saved] ? saved : 'free';
+    }
+
+    function savePlan(plan) {
+      localStorage.setItem(KEYS.plan, plan);
+    }
+
+    function loadTasks() {
+      try {
+        const raw = localStorage.getItem(KEYS.tasks);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTasks(tasks) {
+      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
+    }
+
+    function getLimit(plan = loadPlan()) {
+      return PLAN_LIMITS[plan] ?? PLAN_LIMITS.free;
+    }
+
+    function selectPlan(plan) {
+      const current = loadPlan();
+
+      if (plan === 'free') {
+        savePlan('free');
+        render();
+        return;
+      }
+
+      if (current === plan || current === 'pro') {
+        render();
+        return;
+      }
+
+      targetPlanForModal = plan;
+      const modal = document.getElementById('code-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const input = document.getElementById('code-input');
+      const status = document.getElementById('modal-status');
+
+      const infoText = plan === 'plus'
+        ? 'Plus добавляет +15 задач (всего 30 задач).'
+        : 'Pro добавляет +70 задач сверх Plus (всего 100 задач).';
+
+      title.textContent = `Тариф ${plan.toUpperCase()}`;
+      desc.textContent = `${infoText} Переведи оплату по СБП и введи полученный код активации.`;
+      input.value = '';
+      status.textContent = '';
+      status.style.color = '#f59e0b';
+      modal.classList.add('open');
+      input.focus();
+    }
+
+    function closeModal() {
+      document.getElementById('code-modal').classList.remove('open');
+    }
+
+    function activateByCode() {
+      const input = document.getElementById('code-input');
+      const status = document.getElementById('modal-status');
+      const code = input.value.trim().toUpperCase();
+      const allowed = (ACTIVATION_CODES[targetPlanForModal] || []).map(c => c.toUpperCase());
+
+      if (allowed.includes(code)) {
+        savePlan(targetPlanForModal);
+        status.style.color = '#22c55e';
+        status.textContent = `Тариф ${targetPlanForModal.toUpperCase()} активирован! Лимит: ${getLimit(targetPlanForModal)} задач.`;
+        render();
+        setTimeout(closeModal, 650);
+      } else {
+        status.style.color = '#ef4444';
+        status.textContent = 'Неверный код активации для выбранного тарифа.';
+      }
+    }
+
+    function addTask(text) {
+      const clean = text.trim();
+      if (!clean) return;
+
+      const tasks = loadTasks();
+      const limit = getLimit();
+
+      if (tasks.length >= limit) {
+        if (limit < 30) {
+          alert(`Достигнут лимит ${limit} задач. Активируй Plus (+15 задач, всего 30) или Pro (всего 100).`);
+        } else if (limit < 100) {
+          alert(`Достигнут лимит ${limit} задач. Активируй Pro (+70 задач, всего 100).`);
+        } else {
+          alert(`Достигнут максимальный лимит (${limit} задач).`);
+        }
+        return;
+      }
+
+      tasks.push({
+        id: Date.now(),
+        text: clean,
+        done: false
+      });
+      saveTasks(tasks);
+      render();
+    }
+
+    function toggleTask(id) {
+      const tasks = loadTasks().map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTasks(tasks);
+      render();
+    }
+
+    function deleteTask(id) {
+      const tasks = loadTasks().filter(t => t.id !== id);
+      saveTasks(tasks);
+      render();
+    }
+
+    function render() {
+      const plan = loadPlan();
+      const limit = getLimit(plan);
+      const tasks = loadTasks();
+
+      document.getElementById('limit-badge').textContent = `${tasks.length} / ${limit} · ${plan.toUpperCase()}`;
+
+      const listEl = document.getElementById('task-list');
+      listEl.innerHTML = '';
+
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+
+        const left = document.createElement('div');
+        left.className = 'task-left';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = Boolean(task.done);
+        checkbox.onchange = () => toggleTask(task.id);
+
+        const span = document.createElement('span');
+        span.className = `task-text ${task.done ? 'task-done' : ''}`;
+        span.textContent = task.text;
+
+        left.appendChild(checkbox);
+        left.appendChild(span);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-btn';
+        delBtn.textContent = 'Удалить';
+        delBtn.onclick = () => deleteTask(task.id);
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        listEl.appendChild(li);
+      });
+
+      ['free', 'plus', 'pro'].forEach(p => {
+        const card = document.getElementById(`plan-card-${p}`);
+        const btn = document.getElementById(`btn-${p}`);
+        const isCurrent = plan === p;
+
+        card.classList.toggle('current', isCurrent);
+
+        if (isCurrent) {
+          btn.textContent = 'Активен';
+          btn.className = 'btn btn-active';
+        } else if (p === 'free') {
+          btn.textContent = 'Переключиться';
+          btn.className = 'btn btn-secondary';
+        } else {
+          btn.textContent = 'Активировать';
+          btn.className = 'btn';
+        }
+      });
+    }
+
+    document.getElementById('task-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      addTask(input.value);
+      input.value = '';
+      input.focus();
+    });
+
+    document.getElementById('code-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        activateByCode();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
